@@ -53,12 +53,27 @@ def main():
     show_fight(fight_env, q_agent, delay=1, save_video=True,
                video_filename="fight_video.mp4")
 
-    # ------------------------- 6. Refinement log example --------------
-    print("\n[6] Refinement Log (example)")
+    # ------------------------- 6. Measured comparison ------------------
+    # Everything printed here is computed from the arrays above.
+    window = min(100, EPISODES, TRIAL_EPISODES)
+
+    def tail_mean(values, n):
+        """Mean reward over the last n episodes of one run."""
+        return float(np.mean(values[-n:]))
+
+    q_final = tail_mean(q_rewards, window)
+    dq_final = tail_mean(dq_rewards, window)
+    q_trials = [tail_mean(trial, window) for trial in q_stability]
+    dq_trials = [tail_mean(trial, window) for trial in dq_stability]
+
+    print("\n[6] Measured comparison")
     print("-" * 40)
-    print("We observed [high variance in Q-learning learning curve] from [stability plot].")
-    print("We modified [epsilon_decay from 0.99 to 0.995 and increased alpha to 0.15].")
-    print("The result was [variance reduced by ~20%, final reward improved by 50 points].")
+    print(f"Window: last {window} episodes of each run")
+    print(f"Q-learning        final mean reward {q_final:9.1f}"
+          f" | across {len(q_trials)} trials: mean {np.mean(q_trials):9.1f}, std {np.std(q_trials):8.1f}")
+    print(f"Double Q-learning  final mean reward {dq_final:9.1f}"
+          f" | across {len(dq_trials)} trials: mean {np.mean(dq_trials):9.1f}, std {np.std(dq_trials):8.1f}")
+    print(f"Difference in final mean reward (Double Q - Q): {dq_final - q_final:+.1f}")
     print("-" * 40)
     print("\nProject completed successfully!")
 

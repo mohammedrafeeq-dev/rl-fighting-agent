@@ -60,6 +60,7 @@ python main.py
 3. Runs 5 independent trials of 300 episodes per algorithm for the stability plot.
 4. Draws one combined analysis figure.
 5. Opens the fight animation for the trained Q-learning agent and writes `fight_video.mp4`.
+6. Prints a measured comparison of the two agents (see below).
 
 This takes several minutes and ends with an interactive matplotlib window, so it needs a desktop session; there is no headless switch in the code. For a quick check, lower `EPISODES`, `TRIALS` and `TRIAL_EPISODES` at the top of `main.py`, or drive the pieces directly:
 
@@ -100,7 +101,7 @@ RL_Fighting_Project_Documentation.pdf   written report on the design and results
 - It is a small, complete tabular RL project: a hand-built MDP, two standard algorithms, a stability comparison, and a visual demonstration.
 - It is not deep reinforcement learning, and the opponent is a fixed random policy, not a learned adversary.
 - The state is a coarse discretisation of HP only; position, timing and combos do not exist.
-- `main.py` prints an example "refinement log" at the end. The percentages and reward gains in that text are illustrative placeholders, not numbers computed from the run; the learning curves are the real result.
+- `main.py` ends with a measured comparison, computed from the arrays the run already holds: the mean reward over the last 100 episodes for each agent, and the mean and standard deviation of that same figure across the stability trials. It makes no claim about hyperparameter tuning; the numbers are whatever that training run produced, printed as they are.
 
 ## Report
 
