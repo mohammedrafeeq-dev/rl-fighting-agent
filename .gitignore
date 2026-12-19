@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+fight_video.mp4
+*.mp4
