@@ -74,6 +74,16 @@ agent = QLearningAgent()
 rewards = train_agent(env, agent, episodes=200, verbose=True)
 ```
 
+### Is one run enough?
+
+No. Tabular Q-learning is noisy: the final reward depends on the exploration draws, so a single run is a weak claim. `seeds.py` repeats the same comparison over three seeds and prints the mean and standard deviation across them:
+
+```bash
+python seeds.py
+```
+
+It uses the same parameters as `main.py`, draws no figure and runs no animation, so it finishes in about twenty seconds.
+
 ## The analysis figure
 
 `visualization.py` draws one figure with six panels: the two smoothed learning curves, the Q-value heatmap for a fixed agent HP, the learned policy as a grid of actions over the state space, the stability curves for both algorithms across trials, and a smoothed comparison of the two. It is drawn with `plt.show()` and not saved to disk; add a `savefig` call if you want a file.
@@ -81,6 +91,8 @@ rewards = train_agent(env, agent, episodes=200, verbose=True)
 ## The animation
 
 `animation.py` is a pygame scene: two fighters, particle effects, screen shake, smooth HP bars, and an optional mp4 written through `imageio`. `show_fight(env, agent, delay, save_video, video_filename)` runs one episode with the trained agent's greedy policy. `delay` is the seconds between steps, so `delay=0` runs as fast as the display allows.
+
+The saved video's frame rate is derived from `delay` as `1 / delay`, so `delay=0.1` gives a 10 fps clip and `delay=1` gives a one-frame-per-second slideshow; `main.py` uses 0.1.
 
 A display is required. On a headless machine, set `SDL_VIDEODRIVER=dummy` before importing pygame, and expect the mp4 rather than a window.
 
@@ -93,6 +105,7 @@ training.py      train_agent, run_multiple_trials
 visualization.py the six-panel analysis figure and individual plots
 animation.py     the pygame fight scene and mp4 export
 main.py          the full experiment, end to end
+seeds.py         the same comparison over three seeds, with the spread across them
 RL_Fighting_Project_Documentation.pdf   written report on the design and results
 ```
 

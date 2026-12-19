@@ -48,9 +48,9 @@ def main():
                    title="RL Fighting Project - Complete Analysis")
 
     # ------------------------- 5. Show fight animation and save video (SLOWER)
-    print("\n[5] Starting fight animation (video will be saved, delay=0.6s per step)...")
+    print("\n[5] Starting fight animation (video will be saved, delay=0.1s per step)...")
     fight_env = FightingEnv()
-    show_fight(fight_env, q_agent, delay=1, save_video=True,
+    show_fight(fight_env, q_agent, delay=0.1, save_video=True,
                video_filename="fight_video.mp4")
 
     # ------------------------- 6. Measured comparison ------------------
